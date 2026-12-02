@@ -1,5 +1,5 @@
 {
-  "source_file": "data/raw/analytical/sales.csv",
+  "source_file": "D:\\DoAn_BI\\RETAIL_INTELLIGENCE_BI\\ml_revenue_forecast\\data\\raw\\analytical\\sales.csv",
   "target": "Revenue",
   "date_column": "Date",
   "feature_count": 26,
