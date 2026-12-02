@@ -1,0 +1,7 @@
+﻿status_clean,order_status,order_rows,unique_orders
+cancelled,cancelled,59462,59462
+created,created,7275,7275
+delivered,delivered,516716,516716
+paid,paid,13577,13577
+returned,returned,36142,36142
+shipped,shipped,13773,13773

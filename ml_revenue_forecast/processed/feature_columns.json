@@ -1,0 +1,106 @@
+[
+  {
+    "feature": "day_of_week",
+    "description": "Thứ trong tuần, Monday=0 đến Sunday=6"
+  },
+  {
+    "feature": "day_of_month",
+    "description": "Ngày trong tháng"
+  },
+  {
+    "feature": "month",
+    "description": "Tháng trong năm"
+  },
+  {
+    "feature": "quarter",
+    "description": "Quý trong năm"
+  },
+  {
+    "feature": "day_of_year",
+    "description": "Ngày thứ bao nhiêu trong năm"
+  },
+  {
+    "feature": "week_of_year",
+    "description": "Tuần ISO trong năm"
+  },
+  {
+    "feature": "is_weekend",
+    "description": "1 nếu là thứ Bảy hoặc Chủ nhật, ngược lại 0"
+  },
+  {
+    "feature": "is_month_start",
+    "description": "1 nếu là ngày đầu tháng"
+  },
+  {
+    "feature": "is_month_end",
+    "description": "1 nếu là ngày cuối tháng"
+  },
+  {
+    "feature": "time_index",
+    "description": "Số ngày tính từ ngày đầu tiên của chuỗi"
+  },
+  {
+    "feature": "dow_sin",
+    "description": "Mã hóa chu kỳ thứ trong tuần dạng sin"
+  },
+  {
+    "feature": "dow_cos",
+    "description": "Mã hóa chu kỳ thứ trong tuần dạng cos"
+  },
+  {
+    "feature": "month_sin",
+    "description": "Mã hóa chu kỳ tháng dạng sin"
+  },
+  {
+    "feature": "month_cos",
+    "description": "Mã hóa chu kỳ tháng dạng cos"
+  },
+  {
+    "feature": "day_of_year_sin",
+    "description": "Mã hóa chu kỳ mùa vụ năm dạng sin"
+  },
+  {
+    "feature": "day_of_year_cos",
+    "description": "Mã hóa chu kỳ mùa vụ năm dạng cos"
+  },
+  {
+    "feature": "revenue_lag_1",
+    "description": "Doanh thu ngày liền trước"
+  },
+  {
+    "feature": "revenue_lag_7",
+    "description": "Doanh thu 7 ngày trước"
+  },
+  {
+    "feature": "revenue_lag_14",
+    "description": "Doanh thu 14 ngày trước"
+  },
+  {
+    "feature": "revenue_lag_28",
+    "description": "Doanh thu 28 ngày trước"
+  },
+  {
+    "feature": "revenue_roll_mean_7",
+    "description": "Trung bình doanh thu 7 ngày trước, không gồm ngày dự báo"
+  },
+  {
+    "feature": "revenue_roll_std_7",
+    "description": "Độ lệch chuẩn doanh thu 7 ngày trước, không gồm ngày dự báo"
+  },
+  {
+    "feature": "revenue_roll_mean_14",
+    "description": "Trung bình doanh thu 14 ngày trước, không gồm ngày dự báo"
+  },
+  {
+    "feature": "revenue_roll_std_14",
+    "description": "Độ lệch chuẩn doanh thu 14 ngày trước, không gồm ngày dự báo"
+  },
+  {
+    "feature": "revenue_roll_mean_28",
+    "description": "Trung bình doanh thu 28 ngày trước, không gồm ngày dự báo"
+  },
+  {
+    "feature": "revenue_roll_std_28",
+    "description": "Độ lệch chuẩn doanh thu 28 ngày trước, không gồm ngày dự báo"
+  }
+]

@@ -1,0 +1,23 @@
+KET QUA EDA SALES.CSV
+Chi doc du lieu goc; cac ngay co dau hieu bat thuong chi duoc danh dau, khong bi xoa.
+
+So dong: 3,833
+Khoang thoi gian: 2012-07-04 den 2022-12-31 (3,833 ngay lich).
+Tong Revenue: 16,430,476,585.53 VND.
+Revenue trung binh/ngay: 4,286,584.03 VND; trung vi: 3,647,303.90 VND.
+Revenue min: 279,813.94 VND vao 2013-03-02.
+Revenue max: 20,905,271.35 VND vao 2018-05-30.
+He so bien dong (std/mean): 61.23%; skewness: 1.670.
+Tuong quan Pearson Revenue-COGS: 0.9760.
+So ngay Revenue < COGS: 382.
+Nguong IQR danh dau Revenue: duoi -1,848,593.75 hoac tren 9,670,559.77 VND; so ngay bi danh dau: 169.
+Nam co tong Revenue cao nhat trong cac nam du lieu day du: 2016 (2,104,640,677.54 VND).
+Thang co Revenue trung binh cao nhat (gop cac nam): thang 5.
+Thang co Revenue trung binh thap nhat (gop cac nam): thang 12.
+
+LUU Y DIEN GIAI:
+- Nam 2012 chi co 181 ngay, khong so sanh tong doanh thu 2012 truc tiep voi mot nam day du.
+- Trung binh theo thang gop tat ca cac nam co the bi anh huong boi thay doi xu huong giua cac nam.
+- COGS chi duoc phan tich mo ta; khong dua COGS cung ngay vao feature du bao neu gia tri tuong lai chua biet.
+- Cac diem IQR la ung vien can xem xet theo nghiep vu, khong dong nghia voi loi du lieu.
+- Khong xao tron ngau nhien khi chia train/validation/test cho chuoi thoi gian.

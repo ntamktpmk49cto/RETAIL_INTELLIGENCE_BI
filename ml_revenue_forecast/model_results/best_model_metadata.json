@@ -1,0 +1,29 @@
+{
+  "winner_among_ml_models": "SVR",
+  "selection_metric": "validation_RMSE",
+  "selected_params": {
+    "C": 1.0,
+    "epsilon": 0.1
+  },
+  "validation_metrics": {
+    "MAE": 656856.5235527775,
+    "RMSE": 920767.8757567321,
+    "R2": 0.7220187402950213,
+    "sMAPE_pct": 25.121416173741927
+  },
+  "test_metrics_after_refit_on_train_plus_validation": {
+    "MAE": 540154.3991290963,
+    "RMSE": 780036.9993942882,
+    "R2": 0.7470346839329204,
+    "sMAPE_pct": 20.119823132521738
+  },
+  "ann_convergence_warning_after_refit": false,
+  "training_rows_after_refit": 3234,
+  "test_rows": 571,
+  "forecast_evaluation_mode": "rolling_one_step_ahead",
+  "feature_count": 26,
+  "target": "Revenue",
+  "date_column": "Date",
+  "test_was_used_for_model_selection": false,
+  "note": "Winner is selected among DecisionTree, SVR, ANN_MLP using validation RMSE. Compare against baseline_metrics.csv before claiming ML improves over naive forecasts. Test features use actual prior-day revenue for rolling one-step-ahead evaluation."
+}

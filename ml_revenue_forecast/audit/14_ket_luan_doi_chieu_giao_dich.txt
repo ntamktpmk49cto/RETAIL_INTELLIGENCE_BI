@@ -1,0 +1,34 @@
+KIỂM TRA GIAO DỊCH VÀ ĐỐI CHIẾU DOANH THU DATATHON 2026
+Lưu ý: Đây là báo cáo chẩn đoán; KHÔNG tự động quyết định lọc trạng thái hay trừ hoàn tiền.
+
+Số ngày trong sales.csv: 3,833
+Số đơn trong orders.csv: 646,945
+Số dòng order_items.csv: 714,669
+Số bản ghi returns.csv: 39,939
+Số bản ghi payments.csv: 646,945
+Số order_items không ghép được product: 0
+
+TRẠNG THÁI ĐƠN HÀNG:
+- cancelled: 59,462 dòng
+- created: 7,275 dòng
+- delivered: 516,716 dòng
+- paid: 13,577 dòng
+- returned: 36,142 dòng
+- shipped: 13,773 dòng
+
+CÁC KỊCH BẢN ĐỐI CHIẾU DOANH THU:
+- Tất cả trạng thái đơn hàng: tổng Revenue giao dịch=15,680,869,265.43; Revenue sales.csv=16,430,476,585.53; WAPE=4.56%
+- Loại trạng thái có chứa cancel/void (chỉ để so sánh): tổng Revenue giao dịch=14,233,855,628.00; Revenue sales.csv=16,430,476,585.53; WAPE=13.37%
+- Chỉ trạng thái có ship/deliver/return/complete (chỉ để so sánh): tổng Revenue giao dịch=13,721,393,512.99; Revenue sales.csv=16,430,476,585.53; WAPE=16.49%
+
+Tổng refund_amount trong returns.csv: 510,598,506.55
+Tổng payment_value trong payments.csv: 15,680,869,265.43
+
+CHÚ Ý DIỄN GIẢI:
+1. Chỉ dùng chênh lệch với sales.csv để điều tra, không chọn bộ lọc chỉ vì một kịch bản có sai số thấp hơn.
+2. Refund được ghi nhận theo return_date; không tự trừ vào order_date khi chưa xác định quy tắc tạo sales.csv.
+3. Revenue ở bước dựng từ order_items = quantity * unit_price - discount_amount theo schema.
+4. COGS ở bước dựng = quantity * products.cogs theo schema.
+5. Nếu trạng thái đơn không hiển thị rõ canceled/returned, cần xem giá trị thực tế trong 07_trang_thai_don_hang.csv.
+
+Các báo cáo được lưu tại: ml_revenue_forecast/audit

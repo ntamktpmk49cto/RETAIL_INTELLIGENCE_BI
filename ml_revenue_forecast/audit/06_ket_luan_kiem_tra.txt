@@ -1,0 +1,7 @@
+KIỂM TRA DATASET DATATHON 2026
+- Chuỗi sales.csv không thiếu ngày lịch trong khoảng min–max.
+- Không có ngày Date bị trùng trong sales.csv.
+- sample_submission.csv: 548 dòng, từ 2023-01-01 đến 2024-07-01. Đây chỉ là mẫu ngày dự báo, không chứa doanh thu thực tế của tập test.
+- Đã tìm thấy đủ 14 tên file CSV theo danh sách dự kiến.
+
+Lưu ý: Báo cáo này chỉ kiểm tra cấu trúc, missing values và chuỗi sales.csv. Chưa tự động loại hóa đơn hủy, hoàn trả hoặc điều chỉnh dữ liệu.

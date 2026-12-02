@@ -1,0 +1,2 @@
+﻿payment_rows,unique_payment_order_ids,duplicate_payment_order_rows,missing_payment_value_rows,negative_payment_rows,total_payment_value
+646945,646945,0,0,0,15680869265.43

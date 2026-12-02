@@ -1,0 +1,16 @@
+KET QUA BACKTEST DU BAO DE QUY 7/30 NGAY - SVR
+Phuong phap: non-overlapping forecast windows; tai moi origin co the cap nhat bang actual history.
+Trong tung cua so forecast, cac ngay sau origin duoc cap nhat bang prediction, khong dung actual.
+Test: 2021-06-09 -> 2022-12-31
+
+ horizon_days          model  forecast_rows  forecast_windows            MAE           RMSE      R2  sMAPE_pct  WAPE_pct
+            7            SVR            571                82   621,556.0637   918,370.9056  0.6494    22.2672   21.2350
+            7          Naive            571                82 1,009,662.9040 1,460,820.3378  0.1128    34.7318   34.4944
+            7 SeasonalNaive7            571                82 1,179,961.5986 1,700,528.5630 -0.2023    39.0686   40.3125
+           30            SVR            571                20   720,838.6772 1,062,619.7548  0.5306    24.9352   24.6269
+           30          Naive            571                20 1,522,812.6767 2,082,766.4303 -0.8035    49.5217   52.0258
+           30 SeasonalNaive7            571                20 1,715,588.0634 2,268,959.1370 -1.1403    51.5700   58.6118
+
+Luu y: day la ket qua backtest voi artifact SVR da fit tren Train + Validation.
+Khong su dung Test de chon lai mo hinh. Cac chi so nay phan anh du bao nhieu ngay lien tiep,
+khac voi rolling one-step-ahead metrics trong model_comparison.csv.

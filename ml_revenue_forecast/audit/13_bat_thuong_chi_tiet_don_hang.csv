@@ -1,0 +1,10 @@
+﻿check,rows
+quantity missing,0
+quantity <= 0,0
+unit_price missing,0
+unit_price < 0,0
+discount missing,0
+discount < 0,0
+discount > gross item value,0
+product COGS missing after join,0
+product unmatched order item rows,0

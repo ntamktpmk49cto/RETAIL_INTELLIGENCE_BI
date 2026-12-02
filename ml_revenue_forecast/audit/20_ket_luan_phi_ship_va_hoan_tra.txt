@@ -1,0 +1,25 @@
+KIEM TRA BO SUNG PHI VAN CHUYEN VA HOAN TRA
+Chi doc CSV goc; cac ket qua la chan doan, khong tu dong loc don.
+
+Tong sales.csv Revenue: 16,430,476,585.53
+Tong doanh thu tu order_items: 15,680,869,265.43
+Tong shipping_fee: 2,809,309.66
+Tong item_revenue + shipping_fee: 15,683,678,575.09
+Tong payment_value: 15,680,869,265.43
+
+DOI CHIEU CAC UNG VIEN (WAPE tinh tren sai so tung ngay):
+                             scenario  sales_total  candidate_total  total_difference_candidate_minus_sales     daily_MAE  daily_WAPE_pct  daily_days_with_orders
+              item_revenue_all_status 1.643048e+10     1.568087e+10                           -7.496073e+08 195566.741482        4.562298                    3833
+item_revenue_plus_shipping_all_status 1.643048e+10     1.568368e+10                           -7.467980e+08 195535.829637        4.561577                    3833
+             payment_value_all_status 1.643048e+10     1.568087e+10                           -7.496073e+08 195566.741482        4.562298                    3833
+     payment_plus_shipping_all_status 1.643048e+10     1.568368e+10                           -7.467980e+08 195535.829637        4.561577                    3833
+
+So don status=returned: 36,142
+So don co it nhat mot return record: 36,062
+Don status=returned nhung khong co return record: 80
+Don co return record nhung status khong phai returned: 0
+Tong return records: 39,939
+Tong so luong hoan: 109,586
+Tong tien hoan: 510,598,506.55
+
+Cac file chi tiet: 15 den 19 trong thu muc audit.

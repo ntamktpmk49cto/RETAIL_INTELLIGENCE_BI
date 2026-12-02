@@ -1,0 +1,6 @@
+﻿table,key,rows,null_key_rows,duplicate_key_rows,unique_key_count
+orders,order_id,646945,0,0,646945
+products,product_id,2412,0,0,2412
+returns,return_id,39939,0,0,39939
+payments,order_id,646945,0,0,646945
+shipments,order_id,566067,0,0,566067

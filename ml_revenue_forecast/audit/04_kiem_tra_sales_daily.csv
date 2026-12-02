@@ -1,0 +1,13 @@
+﻿metric,value,note
+Số dòng sales.csv,3833,Số quan sát thực tế đọc từ file
+Khoảng ngày bắt đầu,2012-07-04,
+Khoảng ngày kết thúc,2022-12-31,
+Số ngày lịch cần có,3833,Tính cả ngày đầu và ngày cuối
+Số ngày bị thiếu,0,
+Số dòng trùng ngày,0,Số dòng có Date trùng với dòng đứng trước
+Revenue bị thiếu,0,
+Revenue bằng 0,0,Không tự xóa các ngày doanh thu bằng 0
+Revenue âm,0,Cần kiểm tra nghiệp vụ nếu có
+COGS bị thiếu,0,
+Tổng Revenue,16430476585.53,Theo đơn vị được mô tả trong tài liệu DATATHON: VND
+Tổng COGS,14163450519.17,Theo đơn vị được mô tả trong tài liệu DATATHON: VND

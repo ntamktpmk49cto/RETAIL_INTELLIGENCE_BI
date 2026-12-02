@@ -1,0 +1,35 @@
+{
+  "total_orders_in_orders_file": 646945,
+  "delivered_order_count": 516716,
+  "multi_product_order_count": 53151,
+  "multi_product_order_rate": 0.10286308146060892,
+  "unique_sold_product_count": 1575,
+  "unique_pair_count": 7506,
+  "directed_rule_count": 15012,
+  "max_products_per_order": 5,
+  "duplicate_order_product_lines_removed": 13,
+  "pairs_with_at_least_5_orders": 244,
+  "pairs_with_at_least_10_orders": 164,
+  "pairs_with_at_least_20_orders": 123,
+  "pairs_with_at_least_30_orders": 111,
+  "pairs_with_at_least_50_orders": 97,
+  "pairs_with_at_least_100_orders": 73,
+  "top_pair": {
+    "product_a_id": 791,
+    "product_a_name": "HanoiStreet RP-79",
+    "product_a_category": "Outdoor",
+    "product_b_id": 792,
+    "product_b_name": "HanoiStreet RP-80",
+    "product_b_category": "Outdoor",
+    "pair_order_count": 4073,
+    "support": 0.007882473157401745
+  },
+  "method": {
+    "included_order_status": "delivered",
+    "basket_definition": "distinct product_id per order_id",
+    "support_denominator": "all delivered orders",
+    "rule_direction": "antecedent A -> consequent B",
+    "quantity_used_for_cooccurrence": false,
+    "dataset": "DATATHON 2026 simulated Vietnam fashion e-commerce"
+  }
+}

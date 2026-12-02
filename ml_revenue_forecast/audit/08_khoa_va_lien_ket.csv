@@ -1,0 +1,7 @@
+﻿relationship,source_rows_non_null,unmatched_rows
+order_items.order_id -> orders.order_id,714669,0
+order_items.product_id -> products.product_id,714669,0
+payments.order_id -> orders.order_id,646945,0
+shipments.order_id -> orders.order_id,566067,0
+returns.order_id -> orders.order_id,39939,0
+returns.product_id -> products.product_id,39939,0

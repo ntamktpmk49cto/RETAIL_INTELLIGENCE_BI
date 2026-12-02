@@ -1,0 +1,56 @@
+{
+  "source_file": "data/raw/analytical/sales.csv",
+  "target": "Revenue",
+  "date_column": "Date",
+  "feature_count": 26,
+  "feature_columns": [
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "quarter",
+    "day_of_year",
+    "week_of_year",
+    "is_weekend",
+    "is_month_start",
+    "is_month_end",
+    "time_index",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "revenue_lag_1",
+    "revenue_lag_7",
+    "revenue_lag_14",
+    "revenue_lag_28",
+    "revenue_roll_mean_7",
+    "revenue_roll_std_7",
+    "revenue_roll_mean_14",
+    "revenue_roll_std_14",
+    "revenue_roll_mean_28",
+    "revenue_roll_std_28"
+  ],
+  "split_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "split_method": "Chronological; no shuffle",
+  "lag_days": [
+    1,
+    7,
+    14,
+    28
+  ],
+  "rolling_windows_days": [
+    7,
+    14,
+    28
+  ],
+  "rolling_rule": "Revenue.shift(1).rolling(window); excludes target date",
+  "cogs_used_as_feature": false,
+  "outliers_removed": false,
+  "original_rows": 3833,
+  "model_ready_rows": 3805
+}

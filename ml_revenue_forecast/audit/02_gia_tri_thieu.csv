@@ -1,0 +1,4 @@
+﻿file,column,missing_count,missing_rate_pct
+master\promotions.csv,applicable_category,40,80.0
+transaction\order_items.csv,promo_id,438353,61.3365
+transaction\order_items.csv,promo_id_2,714463,99.9712

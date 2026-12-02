@@ -1,0 +1,13 @@
+﻿file,date_column,min_date,max_date,non_null_values,parse_failed_values,sample_dtypes
+analytical\sales.csv,Date,2012-07-04,2022-12-31,3833,0,str
+analytical\sample_submission.csv,Date,2023-01-01,2024-07-01,548,0,str
+master\customers.csv,signup_date,2012-01-17,2022-12-31,121930,0,str
+master\promotions.csv,start_date,2013-01-31,2022-11-18,50,0,str
+master\promotions.csv,end_date,2013-03-01,2022-12-31,50,0,str
+operational\inventory.csv,snapshot_date,2012-07-31,2022-12-31,60247,0,str
+operational\web_traffic.csv,date,2013-01-01,2022-12-31,3652,0,str
+transaction\orders.csv,order_date,2012-07-04,2022-12-31,646945,0,str
+transaction\returns.csv,return_date,2012-07-11,2022-12-31,39939,0,str
+transaction\reviews.csv,review_date,2012-07-10,2022-12-31,113551,0,str
+transaction\shipments.csv,ship_date,2012-07-04,2022-12-29,566067,0,str
+transaction\shipments.csv,delivery_date,2012-07-06,2022-12-31,566067,0,str

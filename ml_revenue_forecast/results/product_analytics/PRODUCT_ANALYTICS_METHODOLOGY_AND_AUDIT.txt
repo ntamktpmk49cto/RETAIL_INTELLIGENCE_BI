@@ -1,0 +1,28 @@
+PRODUCT ANALYTICS – DATATHON 2026
+
+Phạm vi: chỉ các dòng order_items thuộc orders.order_status = delivered.
+Giá trị hàng hóa sau giảm giá = quantity * unit_price - discount_amount.
+Không bao gồm phí vận chuyển trong phép tính của trang này.
+Các giá trị giao dịch không thay thế target Revenue trong analytical/sales.csv và chưa được hòa giải với sales.csv.
+
+Tổng số order rows: 646,945
+Đơn delivered: 516,716
+Dòng hàng delivered: 570,887
+Khoảng ngày delivered: 2012-07-04 đến 2022-12-31
+Sản phẩm trong catalog: 2,412
+Sản phẩm xuất hiện trong đơn delivered: 1,575
+Tổng số lượng sản phẩm delivered: 2,565,930
+Giá trị trước giảm giá: 13,117,091,360.41 VND
+Tổng giảm giá: 598,915,403.21 VND
+Giá trị sau giảm giá: 12,518,175,957.20 VND
+
+Inventory snapshot mới nhất: 2022-12-31
+Sản phẩm có bản ghi trong snapshot: 424
+Tồn kho ghi nhận trong snapshot: 104,235 đơn vị
+Số lượng bán ghi nhận trong snapshot: 3,565
+Số bản ghi stockout_flag=1: 285
+Số bản ghi overstock_flag=1: 341
+Fill rate trung bình theo bản ghi sản phẩm: 96.1244%
+
+Inventory là ảnh chụp cuối tháng, không phải tồn kho thời gian thực. Snapshot mới nhất không bao phủ toàn bộ catalog. Hai cờ stockout và overstock được thống kê độc lập và có thể đồng thời bằng 1.
+Dữ liệu DATATHON là dữ liệu mô phỏng.
