@@ -57,11 +57,25 @@ Mở `http://localhost:8502` trên trình duyệt.
 .\.venv\Scripts\python.exe -m unittest ml_revenue_forecast.test_forecast -v
 .\.venv\Scripts\python.exe -m unittest ml_revenue_forecast.test_market_basket -v
 .\.venv\Scripts\python.exe -m unittest ml_revenue_forecast.test_product_analytics -v
+.\.venv\Scripts\python.exe -m unittest ml_revenue_forecast.test_data_update -v
 ```
 
 Các test dự báo cần scikit-learn đúng phiên bản nêu trên vì phải nạp model artifact.
 
-## 6. Tái lập nghiên cứu (tùy chọn)
+## 6. Cập nhật dữ liệu qua giao diện
+
+Người quản lý chọn **Cập nhật dữ liệu** ở thanh điều hướng, tải lên một hoặc nhiều file CSV, xem trước và chọn cách nhập:
+
+- **Cập nhật / gộp dữ liệu mới:** cập nhật theo khóa `Date`, `order_id`, `product_id` hoặc `snapshot_date + product_id`. Riêng `order_items.csv` được nối thêm vì schema hiện tại không có mã dòng hàng duy nhất.
+- **Thay thế toàn bộ:** thay thế file hiện có bằng file CSV vừa tải lên.
+
+Tên file nên bắt đầu bằng `sales`, `orders`, `order_items`, `products` hoặc `inventory`. Các cột bắt buộc phải giữ nguyên như schema hiện tại. Ứng dụng kiểm tra kiểu dữ liệu, khóa trùng và liên kết đơn hàng/sản phẩm trước khi ghi. Mỗi lần nhập đều tạo bản sao lưu trong `ml_revenue_forecast/data/backups/`.
+
+Khi `sales.csv` thay đổi, ứng dụng tự chạy lại tiền xử lý, tạo các đặc trưng và huấn luyện lại SVR deployment model. Các chỉ số Test/backtesting đã báo cáo trước đó vẫn là benchmark của thí nghiệm ban đầu; không tự động tính lại sau mỗi lần nhập. Sau cập nhật, các cache BI được làm mới.
+
+Lưu ý: file được lưu trên máy/chủ đang chạy Streamlit. Với dữ liệu giao dịch mới, nên nhập đồng bộ `orders.csv`, `order_items.csv` và `products.csv` khi có mã đơn hàng hoặc sản phẩm mới. Không nhập lặp cùng một file `order_items.csv` ở chế độ gộp vì các dòng hàng sẽ được nối thêm.
+
+## 7. Tái lập nghiên cứu (tùy chọn)
 
 Các script được giữ lại để có thể tái lập quy trình:
 
@@ -76,7 +90,7 @@ Các script được giữ lại để có thể tái lập quy trình:
 
 Lưu ý: các lệnh huấn luyện có thể ghi lại file trong `processed/`, `artifacts/` và `model_results/`. Không chạy lại nếu mục tiêu chỉ là demo ứng dụng đang dùng artifact đã có.
 
-## 7. Cấu trúc chính
+## 8. Cấu trúc chính
 
 ```text
 RETAIL_INTELLIGENCE_BI/
@@ -90,6 +104,8 @@ RETAIL_INTELLIGENCE_BI/
     ├── bi_forecast_page.py
     ├── bi_market_basket_page.py
     ├── bi_product_analytics_page.py
+    ├── bi_data_update_page.py
+    ├── data_update.py
     ├── predict.py
     ├── market_basket.py
     ├── product_analytics.py
@@ -107,9 +123,9 @@ RETAIL_INTELLIGENCE_BI/
     └── results/
 ```
 
-## 8. Lưu ý về model
+## 9. Lưu ý về model
 
 - `artifacts/best_model.joblib` phục vụ đánh giá/backtesting holdout theo quy trình đã thực hiện.
-- `artifacts/svr_deployment.joblib` là model deployment được fit trên toàn bộ 3.805 quan sát để dự báo sau ngày 31/12/2022.
+- `artifacts/svr_deployment.joblib` trong bộ source ban đầu được fit trên toàn bộ 3.805 quan sát đến 31/12/2022. Khi nhập `sales.csv` mới qua giao diện, artifact này được tạo lại theo dữ liệu sau cập nhật.
 - Không dùng deployment model để tính lại hoặc công bố chỉ số holdout Test.
-- Forecast hiện tại của bộ dữ liệu bắt đầu từ 01/01/2023; không mô tả là dự báo doanh thu hiện tại năm 2026.
+- Với bộ dữ liệu gốc, forecast bắt đầu từ 01/01/2023; sau khi nhập dữ liệu mới, ngày bắt đầu forecast được tính từ ngày cuối hiện có. Không mô tả dữ liệu mô phỏng là doanh thu thực tế của một cửa hàng.

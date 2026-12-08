@@ -51,10 +51,22 @@ def _money(value: float) -> str:
 def render_bi_forecast_page() -> None:
     st.title("Dự báo doanh thu")
     st.caption("SVR · Support Vector Regression với kernel RBF · Dữ liệu DATATHON 2026")
+    try:
+        current_sales = pd.read_csv(SALES_PATH, usecols=["Date"], encoding="utf-8-sig")
+        current_sales["Date"] = pd.to_datetime(current_sales["Date"], errors="coerce")
+        history_end = current_sales["Date"].dropna().max()
+        next_forecast_date = history_end + pd.Timedelta(days=1)
+        date_notice = (
+            f"Dữ liệu doanh thu hiện có kết thúc ngày {history_end:%d/%m/%Y}; "
+            f"ngày dự báo đầu tiên là {next_forecast_date:%d/%m/%Y}. "
+        )
+    except Exception:
+        date_notice = "Không xác định được ngày cuối của dữ liệu doanh thu. "
+
     st.warning(
         "Nguồn dữ liệu là bộ dữ liệu mô phỏng thương mại điện tử thời trang tại Việt Nam. "
-        "Lịch sử doanh thu kết thúc ngày 31/12/2022; dự báo bắt đầu từ ngày 01/01/2023. "
-        "Các giá trị này là kết quả thực nghiệm lịch sử, không phải dự báo doanh thu hiện tại năm 2026."
+        + date_notice
+        + "Các giá trị là kết quả thực nghiệm theo dữ liệu đang nạp, không phải cam kết doanh thu thực tế."
     )
 
     horizon_label = st.radio(
@@ -159,9 +171,10 @@ def render_bi_forecast_page() -> None:
             m4.metric(pct_key, f"{values[pct_key]:.2f}%")
 
     st.info(
-        "Mô hình SVR deployment được huấn luyện trên toàn bộ 3.805 quan sát để tạo dự báo minh họa. "
-        "Các chỉ số Test ở trên là kết quả holdout được tính trước đó bằng quy trình đánh giá riêng; "
-        "không được tính lại từ deployment model."
+        "SVR deployment được huấn luyện trên toàn bộ dữ liệu đã tiền xử lý hiện có. "
+        "Các chỉ số Test và backtesting ở trên là kết quả thực nghiệm ban đầu; "
+        "nếu người quản lý nhập dữ liệu mới, mô hình deployment được huấn luyện lại nhưng "
+        "các chỉ số đánh giá lịch sử không tự động tính lại."
     )
     if (forecast["predicted_Revenue"] < 0).any():
         st.warning("Có giá trị dự báo âm. Hệ thống giữ nguyên đầu ra mô hình và không tự ý cắt về 0.")

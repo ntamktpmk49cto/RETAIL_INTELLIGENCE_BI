@@ -13,6 +13,7 @@ from ml_revenue_forecast.bi_overview import render_data_page, render_overview_pa
 from ml_revenue_forecast.bi_forecast_page import render_bi_forecast_page
 from ml_revenue_forecast.bi_market_basket_page import render_market_basket_page
 from ml_revenue_forecast.bi_product_analytics_page import render_product_analytics_page
+from ml_revenue_forecast.bi_data_update_page import render_data_update_page
 
 
 st.set_page_config(
@@ -77,6 +78,7 @@ with st.sidebar:
             "Gợi ý mua kèm",
             "Phân tích sản phẩm",
             "Dữ liệu & phạm vi",
+            "Cập nhật dữ liệu",
         ],
         format_func=lambda item: {
             "Tổng quan BI": "▦  Tổng quan BI",
@@ -85,6 +87,7 @@ with st.sidebar:
             "Gợi ý mua kèm": "✧  Gợi ý mua kèm",
             "Phân tích sản phẩm": "▥  Phân tích sản phẩm",
             "Dữ liệu & phạm vi": "▤  Dữ liệu & phạm vi",
+            "Cập nhật dữ liệu": "⇧  Cập nhật dữ liệu",
         }[item],
         label_visibility="collapsed",
         key="retail_bi_navigation",
@@ -177,12 +180,14 @@ elif selected_page == "Đánh giá mô hình":
     )
     st.info(
         "SVR có RMSE Validation thấp nhất (920.767,88 VND), nên được lựa chọn trước khi đánh giá trên Test. "
-        "Tập Test chỉ dùng để đánh giá cuối cùng. "
-        "Mô hình deployment được huấn luyện lại trên toàn bộ 3.805 quan sát và không dùng để "
-        "tính lại các chỉ số holdout đã báo cáo."
+        "Tập Test chỉ dùng để đánh giá cuối cùng. Mô hình deployment được huấn luyện trên toàn bộ dữ liệu "
+        "hiện có để dự báo; các chỉ số trong bảng là benchmark của thí nghiệm ban đầu. "
+        "Khi nhập dữ liệu mới, ứng dụng cập nhật deployment model nhưng không tự tính lại bảng benchmark này."
     )
 elif selected_page == "Dữ liệu & phạm vi":
     render_data_page()
+elif selected_page == "Cập nhật dữ liệu":
+    render_data_update_page()
 
 st.markdown(
     '<div class="ri-footer">Retail Intelligence · DATATHON 2026 · Dữ liệu mô phỏng thương mại điện tử thời trang Việt Nam. Không đại diện doanh thu thực tế của một cửa hàng cụ thể.</div>',

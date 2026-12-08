@@ -5,3 +5,8 @@ __pycache__/
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+ml_revenue_forecast/data/backups/
+ml_revenue_forecast/data/import_log.json
+*.tmp
+# Local data update backups
+ml_revenue_forecast/data/backups/
